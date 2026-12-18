@@ -18,7 +18,7 @@
         <strong style="font-family:monospace;font-size:20px;color:var(--clr-red);letter-spacing:1px;margin-left:8px;">
           {{ session('kode_pengajuan') }}
         </strong>
-        — gunakan untuk <a href="{{ route('public.cek-pengajuan') }}" style="color:var(--clr-red);font-weight:700;">cek status</a>.
+        — gunakan untuk memantau permohonan Anda.
       </div>
     @endif
   </div>
@@ -394,12 +394,6 @@
         <p>1. Isi formulir dengan nama penanggung jawab, instansi/UKM, dan jadwal kegiatan.</p>
         <p>2. Sistem mencatat status awal permohonan sebagai <span class="mono">menunggu_persetujuan</span>.</p>
         <p>3. Komandan/Wakil Komandan &amp; Bidang Operasional meninjau dan menugaskan personel medis.</p>
-      </div>
-      <div style="margin-top:8px;">
-        <a href="{{ route('public.cek-pengajuan') }}" class="btn-outline" style="display:inline-flex;">
-          <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:var(--clr-dark);margin-right:6px;"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-          Cek Status Pengajuan
-        </a>
       </div>
     </div>
     <div class="pengajuan__right reveal reveal--right">
