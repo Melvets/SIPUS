@@ -310,9 +310,11 @@ button { cursor: pointer; border: none; background: none; }
   display: flex;
   width: 100%;
   transition: transform 0.5s ease;
+  will-change: transform;
 }
 .hero__slide {
   min-width: 100%;
+  width: 100%;
   position: relative;
   flex-shrink: 0;
 }
@@ -1371,7 +1373,7 @@ button { cursor: pointer; border: none; background: none; }
   box-shadow: 0 4px 12px rgba(185,28,28,.25);
 }
 
-/* ---- Hero slider image fade-in ---- */
+/* ---- Hero slider transition ---- */
 .hero__slide-track {
   transition: transform .55s cubic-bezier(.45,.05,.55,.95);
 }

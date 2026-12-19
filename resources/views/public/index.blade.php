@@ -34,33 +34,33 @@
     <div class="hero__left">
       <div class="section-label">
         <div class="section-label__bar"></div>
-        <span class="section-label__text">UKM Kepalangmerahan · Universitas Semarang</span>
+        <span class="section-label__text">Unit Kegiatan Mahasiswa · Universitas Semarang</span>
       </div>
       <h1 class="hero__title">Korps Sukarela PMI Unit<br>Universitas Semarang</h1>
       <p class="hero__desc">
-        Portal resmi informasi organisasi, agenda kegiatan tervalidasi, berita acara
+        Website resmi KSR PMI Unit USM, agenda kegiatan tervalidasi, berita acara
         kemanusiaan, serta sistem manajemen kepengurusan terpadu periode 2026/2027.
       </p>
       <div class="hero__actions">
         <a href="{{ route('login') }}" class="btn-primary">
           <svg viewBox="0 0 24 24"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg>
-          Masuk ke Sistem Pengurus
+          Login
         </a>
         <a href="#pengajuan" class="btn-outline">Ajukan Tim Kesehatan</a>
       </div>
       <div class="hero__stats">
         <div class="hero__stat">
-          <div class="hero__stat-num">{{ \App\Models\Anggota::where('status','aktif')->count() ?: 128 }}</div>
+          <div class="hero__stat-num">{{ \App\Models\Anggota::where('status','aktif')->count() ?: 0 }}</div>
           <div class="hero__stat-label">Anggota Aktif</div>
         </div>
         <div class="hero__stat">
-          <div class="hero__stat-num">{{ \App\Models\Kegiatan::whereYear('tanggal_mulai', date('Y'))->count() ?: 14 }}</div>
+          <div class="hero__stat-num">{{ \App\Models\Kegiatan::whereYear('tanggal_mulai', date('Y'))->count() ?: 0 }}</div>
           <div class="hero__stat-label">Agenda Periode Ini</div>
         </div>
-        <div class="hero__stat">
+        {{-- <div class="hero__stat">
           <div class="hero__stat-num hero__stat-num--red">24/7</div>
           <div class="hero__stat-label">Siaga Medis Kampus</div>
-        </div>
+        </div> --}}
       </div>
     </div>
 
@@ -69,15 +69,15 @@
       <div class="hero__image-card" id="heroSlider">
         <div class="hero__slide-track" id="heroTrack">
           <div class="hero__slide">
-            <img src="{{ asset('figma-images/node-43.png') }}" alt="Relawan KSR PMI Unit USM mempersiapkan perlengkapan pertolongan pertama">
+            <img src="{{ asset('images/dokumentasi/pick1.jpg') }}" alt="Relawan KSR PMI Unit USM mempersiapkan perlengkapan pertolongan pertama">
             <div class="hero__image-caption">Kesiapsiagaan Medis &amp; Perlengkapan Pertolongan Pertama Kampus</div>
           </div>
           <div class="hero__slide">
-            <img src="{{ asset('figma-images/node-331.png') }}" alt="Aksi donor darah sukarela KSR PMI Unit USM di Auditorium USM">
+            <img src="{{ asset('images/dokumentasi/pick2.png') }}" alt="Aksi donor darah sukarela KSR PMI Unit USM di Auditorium USM">
             <div class="hero__image-caption">Aksi Donor Darah Sukarela — 164 Kantong Terkumpul</div>
           </div>
           <div class="hero__slide">
-            <img src="{{ asset('figma-images/node-340.png') }}" alt="Simulasi evakuasi tandu dan pertolongan pertama oleh anggota KSR PMI Unit USM">
+            <img src="{{ asset('images/dokumentasi/pick3.png') }}" alt="Simulasi evakuasi tandu dan pertolongan pertama oleh anggota KSR PMI Unit USM">
             <div class="hero__image-caption">Simulasi Evakuasi Tandu &amp; Penyegaran Pertolongan Pertama</div>
           </div>
         </div>
