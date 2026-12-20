@@ -16,7 +16,14 @@ class PublicController extends Controller
             ->orderBy('tanggal_mulai')
             ->get();
 
-        return view('public.index', compact('kegiatan'));
+        // Berita: 3 kegiatan terbaru yang sudah selesai & ada deskripsi
+        $beritaTerbaru = Kegiatan::where('status', 'selesai')
+            ->whereNotNull('deskripsi')
+            ->orderByDesc('tanggal_mulai')
+            ->limit(3)
+            ->get();
+
+        return view('public.index', compact('kegiatan', 'beritaTerbaru'));
     }
 
     /** POST /pengajuan-tim-kesehatan */
@@ -55,13 +62,39 @@ class PublicController extends Controller
     /** GET /berita — Halaman Berita Acara & Dokumentasi */
     public function berita()
     {
-        // Ambil kegiatan yang sudah selesai sebagai berita acara
-        $berita = Kegiatan::where('status', 'disetujui')
+        $semuaBerita = Kegiatan::whereIn('status', ['selesai', 'disetujui'])
             ->whereNotNull('deskripsi')
             ->orderByDesc('tanggal_mulai')
-            ->paginate(9);
+            ->get();
 
-        return view('public.berita', compact('berita'));
+        // Tentukan kategori dari nama kegiatan
+        $resolveKategori = function (string $nama): string {
+            $n = strtolower($nama);
+            if (str_contains($n, 'donor'))                                                                                             return 'Donor Darah';
+            if (str_contains($n, 'latih') || str_contains($n, 'didik') || str_contains($n, 'pelatihan') || str_contains($n, 'pendidikan') || str_contains($n, 'diklat')) return 'Pelatihan dan Pendidikan';
+            if (str_contains($n, 'tim kesehatan') || str_contains($n, 'medis') || str_contains($n, 'siaga') || str_contains($n, 'kesehatan'))                            return 'Tim Kesehatan';
+            return 'Program Kerja';
+        };
+
+        // Semua artikel dalam satu JSON — featured ditentukan JS secara dinamis
+        $articlesJson = $semuaBerita->map(function ($k) use ($resolveKategori) {
+            return [
+                'id'           => $k->id,
+                'title'        => $k->nama_kegiatan,
+                'excerpt'      => \Illuminate\Support\Str::limit($k->deskripsi, 160),
+                'body'         => $k->deskripsi,
+                'lokasi'       => $k->lokasi ?? '—',
+                'date'         => \Carbon\Carbon::parse($k->tanggal_mulai)->translatedFormat('d M Y'),
+                'date_long'    => \Carbon\Carbon::parse($k->tanggal_mulai)->translatedFormat('l, d F Y'),
+                'tanggal_sort' => $k->tanggal_mulai->format('Y-m-d'),
+                'kategori'     => $resolveKategori($k->nama_kegiatan),
+                'title_lower'  => strtolower($k->nama_kegiatan),
+                'lokasi_lower' => strtolower($k->lokasi ?? ''),
+                'img'          => 'figma-images/node-331.png',
+            ];
+        })->values()->toArray();
+
+        return view('public.berita', compact('articlesJson'));
     }
 
     /** GET /cek-pengajuan */

@@ -25,6 +25,13 @@
 /* ---- Reset ---- */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: var(--font-lato); color: var(--clr-dark); background: #fff; overflow-x: hidden; }
+
+/* ---- Custom Scrollbar ---- */
+::-webkit-scrollbar              { width: 6px; height: 6px; }
+::-webkit-scrollbar-track        { background: var(--clr-light); }
+::-webkit-scrollbar-thumb        { background: rgba(185,28,28,.35); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover  { background: var(--clr-red); }
+* { scrollbar-width: thin; scrollbar-color: rgba(185,28,28,.35) var(--clr-light); }
 body.page-public { background: #7f1d1d; }
 img  { max-width: 100%; height: auto; display: block; }
 a    { text-decoration: none; color: inherit; }
@@ -759,6 +766,7 @@ button { cursor: pointer; border: none; background: none; }
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  padding-top: 4px;
   padding-bottom: 4px;
 }
 .agenda__slider::-webkit-scrollbar { display: none; }
@@ -868,7 +876,7 @@ button { cursor: pointer; border: none; background: none; }
 }
 .berita__grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 .berita-card {
@@ -1192,6 +1200,7 @@ button { cursor: pointer; border: none; background: none; }
   .footer__top       { grid-template-columns: 1fr; }
   .kepengurusan__inner { padding: 48px 24px; }  .agenda__inner     { padding: 48px 24px; }
   .berita__inner     { padding: 48px 24px; }
+  .berita__grid      { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 768px) {
@@ -1482,4 +1491,50 @@ button { cursor: pointer; border: none; background: none; }
 .navbar.scrolled {
   box-shadow: 0 2px 16px rgba(15,23,42,.1);
   transition: box-shadow .3s;
+}
+
+/* ---- Agenda empty state ---- */
+.agenda-empty {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 24px;
+  color: var(--clr-muted);
+  text-align: center;
+}
+.agenda-empty svg {
+  width: 40px;
+  height: 40px;
+  fill: var(--clr-border);
+}
+.agenda-empty p {
+  font-family: var(--font-lato);
+  font-size: 14px;
+  color: var(--clr-muted);
+}
+
+/* ---- Berita empty state ---- */
+.berita-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 56px 24px;
+  color: var(--clr-muted);
+  text-align: center;
+}
+.berita-empty svg {
+  width: 40px;
+  height: 40px;
+  fill: var(--clr-border);
+}
+.berita-empty p {
+  font-family: var(--font-lato);
+  font-size: 14px;
+  color: var(--clr-muted);
 }

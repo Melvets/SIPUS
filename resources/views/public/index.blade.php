@@ -57,10 +57,10 @@
           <div class="hero__stat-num">{{ \App\Models\Kegiatan::whereYear('tanggal_mulai', date('Y'))->count() ?: 0 }}</div>
           <div class="hero__stat-label">Agenda Periode Ini</div>
         </div>
-        {{-- <div class="hero__stat">
-          <div class="hero__stat-num hero__stat-num--red">24/7</div>
-          <div class="hero__stat-label">Siaga Medis Kampus</div>
-        </div> --}}
+        <div class="hero__stat">
+          <div class="hero__stat-num">{{ \App\Models\PengajuanTimKesehatan::where('status','disetujui')->count() ?: 0 }}</div>
+          <div class="hero__stat-label">Pengajuan Tim Kesehatan</div>
+        </div>
       </div>
     </div>
 
@@ -171,37 +171,33 @@
           <div class="section-label__bar"></div>
           <span class="section-label__text">Periode 2026/2027</span>
         </div>
-        <h2 class="kepengurusan__heading">Struktur Kepengurusan Aktif</h2>
-        <p class="kepengurusan__desc">Pimpinan inti dan unsur bidang KSR PMI Unit Universitas Semarang Periode 2026/2027.</p>
+        <h2 class="kepengurusan__heading">Struktur Kepengurusan</h2>
+        <p class="kepengurusan__desc">Kepengurusan KSR PMI Unit Universitas Semarang Periode 2026/2027.</p>
       </div>
-      <span class="badge-sk">
-        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        SK Rektorat Aktif
-      </span>
     </div>
 
     {{-- Row 1: Komandan & Wakil --}}
     <div class="kepeng-row kepeng-row--2 js-kepeng-row">
       <div class="kepeng-card-h kepeng-card-h--photo-left">
         <div class="kepeng-card-h__photo">
-          <img src="{{ asset('figma-images/node-204.png') }}" alt="Foto Komandan Unit KSR PMI USM">
+          <img src="{{ asset('images/struktur/ndan.png') }}" alt="Foto Komandan Unit KSR PMI USM">
         </div>
         <div class="kepeng-card-h__body">
-          <div class="kepeng-card-h__role">Komandan Unit</div>
-          <div class="kepeng-card-h__name">Raka Pratama Putra</div>
-          <div class="kepeng-card-h__nia">NIA. USM-2023-011</div>
-          <p class="kepeng-card-h__desc">Mahasiswa S1 Teknik Sipil. Bertanggung jawab atas arah kebijakan organisasi, koordinasi eksternal PMI Kota Semarang, serta validasi eksekutif program kerja dan akun pengurus.</p>
+          <div class="kepeng-card-h__role">Komandan</div>
+          <div class="kepeng-card-h__name">Gading Rakha Mahandiya Paramaninditya</div>
+          <div class="kepeng-card-h__nia">NIM. G.211.24.0093</div>
+          <p class="kepeng-card-h__desc">Mahasiswa S1 Ilmu Komunikasi. Bertanggung jawab atas arah kebijakan organisasi, koordinasi eksternal, serta validasi eksekutif program kerja dan akun pengurus.</p>
         </div>
       </div>
       <div class="kepeng-card-h kepeng-card-h--photo-left">
         <div class="kepeng-card-h__photo">
-          <img src="{{ asset('figma-images/node-204.png') }}" alt="Foto Wakil Komandan KSR PMI USM">
+          <img src="{{ asset('images/struktur/wadan.png') }}" alt="Foto Wakil Komandan KSR PMI USM">
         </div>
         <div class="kepeng-card-h__body">
           <div class="kepeng-card-h__role">Wakil Komandan</div>
-          <div class="kepeng-card-h__name">Siti Aisyah Rahmawati</div>
-          <div class="kepeng-card-h__nia">NIA. USM-2023-018</div>
-          <p class="kepeng-card-h__desc">Mahasiswa S1 Manajemen. Mengawasi pelaksanaan operasional harian antar-bidang, validasi laporan keuangan, inventaris logistik, dan pembinaan anggota aktif.</p>
+          <div class="kepeng-card-h__name">Tazkia Annastabela Syarifa</div>
+          <div class="kepeng-card-h__nia">NIM. B.211.24.0003</div>
+          <p class="kepeng-card-h__desc">Mahasiswa S1 Akuntansi. Mengawasi pelaksanaan operasional harian antar-bidang, validasi laporan keuangan, inventaris logistik, dan pembinaan anggota aktif.</p>
         </div>
       </div>
     </div>
@@ -210,50 +206,73 @@
     <div class="kepeng-row kepeng-row--2 js-kepeng-row">
       <div class="kepeng-card-h kepeng-card-h--has-photo">
         <div class="kepeng-card-h__body">
-          <div class="kepeng-card-h__role">Sekretaris Umum</div>
-          <div class="kepeng-card-h__name">Dinda Permata Sari</div>
-          <div class="kepeng-card-h__nia">NIA. USM-2024-004</div>
+          <div class="kepeng-card-h__role">Koor Sekretaris</div>
+          <div class="kepeng-card-h__name">Camela Desvita Putri</div>
+          <div class="kepeng-card-h__nia">NIM. G.211.24.0079</div>
           <p class="kepeng-card-h__desc">Mengelola administrasi surat-menyurat, pengarsipan proposal &amp; LPJ, serta notulensi rapat pengurus.</p>
         </div>
         <div class="kepeng-card-h__photo">
-          <img src="{{ asset('figma-images/node-204.png') }}" alt="Foto Sekretaris Umum KSR PMI USM">
+          <img src="{{ asset('images/struktur/sekre.png') }}" alt="Foto Koor Sekretaris KSR PMI USM">
         </div>
       </div>
       <div class="kepeng-card-h kepeng-card-h--has-photo">
         <div class="kepeng-card-h__body">
-          <div class="kepeng-card-h__role">Bendahara Umum</div>
-          <div class="kepeng-card-h__name">Fajar Nugroho</div>
-          <div class="kepeng-card-h__nia">NIA. USM-2024-009</div>
-          <p class="kepeng-card-h__desc">Mengelola pembukuan kas unit, arus pemasukan &amp; pengeluaran kegiatan, serta penyusunan laporan keuangan periodik.</p>
+          <div class="kepeng-card-h__role">Koor Bendahara</div>
+          <div class="kepeng-card-h__name">Yayuk Susilo Wati</div>
+          <div class="kepeng-card-h__nia">NIM. B.211.24.0014</div>
+          <p class="kepeng-card-h__desc">Mengelola pemasukan &amp; pengeluaran dana kegiatan, serta penyusunan laporan keuangan periodik.</p>
         </div>
         <div class="kepeng-card-h__photo">
-          <img src="{{ asset('figma-images/node-204.png') }}" alt="Foto Bendahara Umum KSR PMI USM">
+          <img src="{{ asset('images/struktur/bendahara.png') }}" alt="Foto Koor Bendahara KSR PMI USM">
         </div>
       </div>
     </div>
 
     {{-- Row 3: Bidang-bidang --}}
     <div class="kepeng-row kepeng-row--4 js-kepeng-row">
-      @php
-        $bidang = [
-          ['role'=>'Bidang Kegiatan',    'nama'=>'Rizky Aditya',         'sub'=>'Program Kerja & Agenda'],
-          ['role'=>'Bidang Operasional', 'nama'=>'Nabila Azzahra',       'sub'=>'SDM & Tim Kesehatan'],
-          ['role'=>'Bidang Logistik',    'nama'=>'Hendrawan Saputra',    'sub'=>'Inventaris & Aset Medis'],
-          ['role'=>'Bidang Humas',       'nama'=>'Aulia Putri Maharani', 'sub'=>'Publikasi & Kemitraan'],
-        ];
-      @endphp
-      @foreach($bidang as $b)
       <div class="kepeng-card-h kepeng-card-h--bidang kepeng-card-h--has-photo">
         <div class="kepeng-card-h__body">
-          <div class="kepeng-card-h__role">{{ $b['role'] }}</div>
-          <div class="kepeng-card-h__name">{{ $b['nama'] }}</div>
-          <div class="kepeng-card-h__sub">{{ $b['sub'] }}</div>
+          <div class="kepeng-card-h__role">Koor Devisi Kegiatan</div>
+          <div class="kepeng-card-h__name">Lathifa Nasya Safitri</div>
+          <div class="kepeng-card-h__sub">Program Kerja & Agenda</div>
         </div>
         <div class="kepeng-card-h__photo">
-          <img src="{{ asset('figma-images/node-204.png') }}" alt="Foto {{ $b['role'] }} KSR PMI USM">
+          <img src="{{ asset('images/struktur/kegiatan.png') }}" alt="Foto Koor Devisi Kegiatan KSR PMI USM">
         </div>
       </div>
-      @endforeach
+
+      <div class="kepeng-card-h kepeng-card-h--bidang kepeng-card-h--has-photo">
+        <div class="kepeng-card-h__body">
+          <div class="kepeng-card-h__role">Koor Devisi Operasional</div>
+          <div class="kepeng-card-h__name">Nayla Ghaizani</div>
+          <div class="kepeng-card-h__sub">SDM & Pendelegasian Tim Kesehatan</div>
+        </div>
+        <div class="kepeng-card-h__photo">
+          <img src="{{ asset('images/struktur/op.png') }}" alt="Foto Koor Devisi Operasional KSR PMI USM">
+        </div>
+      </div>
+
+      <div class="kepeng-card-h kepeng-card-h--bidang kepeng-card-h--has-photo">
+        <div class="kepeng-card-h__body">
+          <div class="kepeng-card-h__role">Koor Devisi Logistik</div>
+          <div class="kepeng-card-h__name">Priyo Apriliyanto</div>
+          <div class="kepeng-card-h__sub">Pengelolaan Inventaris</div>
+        </div>
+        <div class="kepeng-card-h__photo">
+          <img src="{{ asset('images/struktur/logistik.png') }}" alt="Foto Koor Devisi Logistik KSR PMI USM">
+        </div>
+      </div>
+
+      <div class="kepeng-card-h kepeng-card-h--bidang kepeng-card-h--has-photo">
+        <div class="kepeng-card-h__body">
+          <div class="kepeng-card-h__role">Koor Devisi Humas</div>
+          <div class="kepeng-card-h__name">Anis Nur Mahfiroh</div>
+          <div class="kepeng-card-h__sub">Publikasi & Kemitraan</div>
+        </div>
+        <div class="kepeng-card-h__photo">
+          <img src="{{ asset('images/struktur/humas.png') }}" alt="Foto Koor Devisi Humas KSR PMI USM">
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -266,49 +285,18 @@
     <div class="agenda__header reveal">
       <div class="section-label">
         <div class="section-label__bar"></div>
-        <span class="section-label__text">Kalender Resmi Unit</span>
+        <span class="section-label__text">Kalender Resmi</span>
       </div>
-      <h2 class="agenda__heading">Agenda Kegiatan Publik</h2>
-      <p class="agenda__desc">Jadwal kegiatan resmi yang telah disetujui oleh Komandan &amp; Wakil Komandan untuk periode berjalan.</p>
+      <h2 class="agenda__heading">Agenda Kegiatan</h2>
+      <p class="agenda__desc">Jadwal program kerja KSR PMI Unit Universitas Semarang Periode 2026/2027.</p>
     </div>
-
-    @php
-      $agendaStatis = [
-        ['bulan'=>'Desember 2026','badge'=>'green','badge_text'=>'Disetujui','judul'=>'Donor Darah Sukarela USM','lokasi'=>'Auditorium Ir. Widjatmoko USM','desc'=>'Aksi donor darah terbuka bagi mahasiswa, dosen, dan masyarakat umum bekerja sama dengan UDD PMI Kota Semarang.'],
-        ['bulan'=>'Januari 2027', 'badge'=>'blue', 'badge_text'=>'Terjadwal', 'judul'=>'Diklatsar Angkatan XXVIII','lokasi'=>'Lapangan Utama & Bumi Perkemahan','desc'=>'Pendidikan dan pelatihan dasar kepalangmerahan, pertolongan pertama, serta manajemen posko bagi calon anggota.'],
-        ['bulan'=>'Januari 2027', 'badge'=>'blue', 'badge_text'=>'Terjadwal', 'judul'=>'Siaga Medis Wisuda ke-74','lokasi'=>'Gelora Prof. Sudarto USM','desc'=>'Penugasan delegasi tim kesehatan dan unit tandu untuk mendukung kelancaran prosesi wisuda universitas.'],
-        ['bulan'=>'Februari 2027','badge'=>'blue', 'badge_text'=>'Terjadwal', 'judul'=>'Bakti Sosial Kesehatan','lokasi'=>'Kelurahan Tlogosari Kulon','desc'=>'Pemeriksaan tekanan darah gratis, edukasi PHBS, dan penyuluhan pertolongan pertama keluarga.'],
-        ['bulan'=>'Maret 2027',   'badge'=>'blue', 'badge_text'=>'Terjadwal', 'judul'=>'Pelatihan PPGD Lanjutan','lokasi'=>'Kampus USM Gedung F','desc'=>'Pelatihan penanggulangan penderita gawat darurat tingkat lanjut bagi anggota aktif bersertifikat.'],
-        ['bulan'=>'April 2027',   'badge'=>'blue', 'badge_text'=>'Terjadwal', 'judul'=>'HUT KSR PMI Unit USM','lokasi'=>'Aula Rektorat USM','desc'=>'Peringatan hari ulang tahun KSR PMI Unit USM disertai pameran dokumentasi dan pengukuhan anggota baru.'],
-      ];
-    @endphp
 
     <div class="agenda__slider-wrap reveal">
       <button class="agenda__arrow agenda__arrow--left" id="agendaPrev" aria-label="Sebelumnya">
         <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
       </button>
       <div class="agenda__slider" id="agendaSlider">
-        @if($kegiatan->isEmpty())
-          @foreach($agendaStatis as $ag)
-          <div class="agenda-card">
-            <div class="agenda-card__top">
-              <span class="agenda-card__month">{{ $ag['bulan'] }}</span>
-              @if($ag['badge']==='green')
-                <span class="badge-green">{{ $ag['badge_text'] }}</span>
-              @else
-                <span class="badge-blue">{{ $ag['badge_text'] }}</span>
-              @endif
-            </div>
-            <h3 class="agenda-card__title">{{ $ag['judul'] }}</h3>
-            <div class="agenda-card__location">
-              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-              {{ $ag['lokasi'] }}
-            </div>
-            <p class="agenda-card__desc">{{ $ag['desc'] }}</p>
-          </div>
-          @endforeach
-        @else
-          @foreach($kegiatan as $k)
+        @forelse($kegiatan as $k)
           <div class="agenda-card">
             <div class="agenda-card__top">
               <span class="agenda-card__month">{{ \Carbon\Carbon::parse($k->tanggal_mulai)->translatedFormat('F Y') }}</span>
@@ -325,8 +313,12 @@
             <p class="agenda-card__desc">{{ Str::limit($k->deskripsi, 120) }}</p>
             @endif
           </div>
-          @endforeach
-        @endif
+        @empty
+          <div class="agenda-empty">
+            <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+            <p>Belum ada agenda kegiatan yang terjadwal.</p>
+          </div>
+        @endforelse
       </div>
       <button class="agenda__arrow agenda__arrow--right" id="agendaNext" aria-label="Berikutnya">
         <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
@@ -342,7 +334,7 @@
   <div class="berita__inner">
     <div class="berita__header reveal">
       <div>
-        <h2 class="berita__heading">Berita Acara &amp; Dokumentasi</h2>
+        <h2 class="berita__heading">Berita &amp; Dokumentasi</h2>
         <p class="berita__desc">Rekam jejak kegiatan kemanusiaan dan pelatihan lapangan yang telah terlaksana oleh KSR PMI Unit USM.</p>
       </div>
       <a href="{{ route('public.berita') }}" class="btn-outline" style="white-space:nowrap;flex-shrink:0;">
@@ -351,24 +343,24 @@
       </a>
     </div>
     <div class="berita__grid reveal reveal--scale">
-      <div class="berita-card">
-        <img src="{{ asset('figma-images/node-331.png') }}" alt="Dokumentasi kegiatan donor darah mahasiswa di Auditorium USM"
-             onerror="this.style.height='160px';this.style.background='#f1f5f9';this.removeAttribute('onerror')">
-        <div class="berita-card__body">
-          <div class="berita-card__label">Berita Acara · 18 Nov 2026</div>
-          <h3 class="berita-card__title">164 Kantong Darah Terkumpul pada Aksi Donor Darah Triwulan IV</h3>
-          <p class="berita-card__desc">Kegiatan diikuti oleh 210 pendaftar dari sivitas akademika Universitas Semarang dengan dukungan penuh tim medis UDD PMI Kota Semarang.</p>
+      @forelse($beritaTerbaru as $b)
+        <div class="berita-card">
+          <img src="{{ asset('figma-images/node-331.png') }}" alt="{{ $b->nama_kegiatan }}"
+               onerror="this.style.height='160px';this.style.background='#f1f5f9';this.removeAttribute('onerror')">
+          <div class="berita-card__body">
+            <div class="berita-card__label">
+              Berita Acara · {{ \Carbon\Carbon::parse($b->tanggal_mulai)->translatedFormat('d M Y') }}
+            </div>
+            <h3 class="berita-card__title">{{ $b->nama_kegiatan }}</h3>
+            <p class="berita-card__desc">{{ Str::limit($b->deskripsi, 120) }}</p>
+          </div>
         </div>
-      </div>
-      <div class="berita-card">
-        <img src="{{ asset('figma-images/node-340.png') }}" alt="Dokumentasi simulasi evakuasi tandu oleh anggota KSR PMI Unit USM"
-             onerror="this.style.height='160px';this.style.background='#f1f5f9';this.removeAttribute('onerror')">
-        <div class="berita-card__body">
-          <div class="berita-card__label">Berita Acara · 02 Nov 2026</div>
-          <h3 class="berita-card__title">Simulasi Evakuasi Darurat &amp; Penyegaran Materi Pertolongan Pertama</h3>
-          <p class="berita-card__desc">Sebanyak 42 anggota aktif mengikuti latihan gabungan teknik pembidaian, resusitasi jantung paru, dan mobilisasi tandu di lapangan kampus.</p>
+      @empty
+        <div class="berita-empty">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+          <p>Belum ada berita acara yang tersedia.</p>
         </div>
-      </div>
+      @endforelse
     </div>
   </div>
 </section>
@@ -381,19 +373,18 @@
     <div class="pengajuan__left reveal reveal--left">
       <div class="section-label">
         <div class="section-label__bar"></div>
-        <span class="section-label__text">Status Awal: Menunggu Persetujuan</span>
+        <span class="section-label__text">Status Awal: Tahap Pengajuan</span>
       </div>
       <h2 class="pengajuan__heading">Pengajuan Tim Kesehatan</h2>
       <p class="pengajuan__desc">
         Fitur ini diperuntukkan bagi panitia kegiatan, UKM, atau unit di Universitas
-        Semarang yang membutuhkan dukungan tim kesehatan dan unit pertolongan
-        pertama KSR PMI Unit USM.
+        Semarang yang membutuhkan dukungan tim kesehatan KSR PMI Unit USM.
       </p>
       <div class="pengajuan__alur">
         <div class="pengajuan__alur-title">Alur Pengajuan Tim Kesehatan:</div>
-        <p>1. Isi formulir dengan nama penanggung jawab, instansi/UKM, dan jadwal kegiatan.</p>
-        <p>2. Sistem mencatat status awal permohonan sebagai <span class="mono">menunggu_persetujuan</span>.</p>
-        <p>3. Komandan/Wakil Komandan &amp; Bidang Operasional meninjau dan menugaskan personel medis.</p>
+        <p>1. Isi formulir dengan nama penanggung jawab (PJ), instansi/UKM, dan jadwal kegiatan.</p>
+        <p>2. Sistem mencatat status awal permohonan sebagai <span class="mono">menunggu persetujuan</span>.</p>
+        <p>3. Komandan/Wakil Komandan &amp; meninjau dan akan menghubungi pihak terkait mengenai permintaan disetujui/tidak disetujui</p>
       </div>
     </div>
     <div class="pengajuan__right reveal reveal--right">
@@ -412,18 +403,18 @@
               <div class="form-group">
                 <label class="form-label">Nama Penanggung Jawab *</label>
                 <input type="text" name="nama_pemohon" class="form-input @error('nama_pemohon') is-invalid @enderror"
-                  placeholder="Contoh: Bagas Pratama" value="{{ old('nama_pemohon') }}" required>
+                  placeholder="Contoh: Muhammad Nathan Akbar" value="{{ old('nama_pemohon') }}" required>
                 @error('nama_pemohon')<div class="invalid-feedback">{{ $message }}</div>@enderror
               </div>
               <div class="form-group">
                 <label class="form-label">Instansi / UKM / Panitia</label>
                 <input type="text" name="instansi_pemohon" class="form-input"
-                  placeholder="Contoh: UKM Olahraga USM" value="{{ old('instansi_pemohon') }}">
+                  placeholder="Contoh: BEM FTIK USM" value="{{ old('instansi_pemohon') }}">
               </div>
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label">Email / Kontak Aktif</label>
+                <label class="form-label">Nomor Telepon Aktif *</label>
                 <input type="text" name="no_hp_pemohon" class="form-input @error('no_hp_pemohon') is-invalid @enderror"
                   placeholder="08xxxxxxxxxx" value="{{ old('no_hp_pemohon') }}" required>
                 @error('no_hp_pemohon')<div class="invalid-feedback">{{ $message }}</div>@enderror
@@ -431,7 +422,7 @@
               <div class="form-group">
                 <label class="form-label">Nama Acara *</label>
                 <input type="text" name="nama_acara" class="form-input @error('nama_acara') is-invalid @enderror"
-                  placeholder="Contoh: Turnamen Futsal USM" value="{{ old('nama_acara') }}" required>
+                  placeholder="Contoh: Makrab FTIK" value="{{ old('nama_acara') }}" required>
                 @error('nama_acara')<div class="invalid-feedback">{{ $message }}</div>@enderror
               </div>
             </div>
@@ -444,19 +435,22 @@
               </div>
               <div class="form-group">
                 <label class="form-label">Jenis Kegiatan</label>
-                <select name="jenis_kegiatan" class="form-select">
+                <select name="jenis_kegiatan" class="form-select" id="jenisKegiatan">
                   <option value="Turnamen / Pertandingan Olahraga" {{ old('jenis_kegiatan')==='Turnamen / Pertandingan Olahraga' ? 'selected' : '' }}>Turnamen / Pertandingan Olahraga</option>
-                  <option value="Wisuda / Acara Formal" {{ old('jenis_kegiatan')==='Wisuda / Acara Formal' ? 'selected' : '' }}>Wisuda / Acara Formal</option>
-                  <option value="Seminar / Pameran" {{ old('jenis_kegiatan')==='Seminar / Pameran' ? 'selected' : '' }}>Seminar / Pameran</option>
+                  <option value="Seminar" {{ old('jenis_kegiatan')==='Seminar' ? 'selected' : '' }}>Seminar</option>
                   <option value="Kegiatan Lapangan / Outdoor" {{ old('jenis_kegiatan')==='Kegiatan Lapangan / Outdoor' ? 'selected' : '' }}>Kegiatan Lapangan / Outdoor</option>
                   <option value="Lainnya" {{ old('jenis_kegiatan')==='Lainnya' ? 'selected' : '' }}>Lainnya</option>
                 </select>
+                <input type="text" name="jenis_kegiatan_lainnya" id="jenisKegiatanLainnya"
+                  class="form-input" placeholder="Tuliskan jenis kegiatan..."
+                  value="{{ old('jenis_kegiatan_lainnya') }}"
+                  style="display:none;margin-top:8px;">
               </div>
             </div>
             <div class="form-group">
-              <label class="form-label">Tanggal, Lokasi &amp; Kebutuhan Tim Kesehatan *</label>
+              <label class="form-label">Tanggal, Lokasi &amp; Jumlah Personel Tim Kesehatan *</label>
               <textarea name="keterangan_tambahan_full" class="form-textarea @error('lokasi_acara') is-invalid @enderror"
-                rows="4" placeholder="Tuliskan lokasi acara, estimasi peserta, dan kebutuhan personel/tandu..."
+                rows="4" placeholder="Tuliskan lokasi acara, estimasi peserta, dan kebutuhan personel..."
                 required>{{ old('keterangan_tambahan_full') }}</textarea>
               @error('lokasi_acara')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
@@ -464,10 +458,10 @@
             <input type="hidden" name="estimasi_peserta" value="{{ old('estimasi_peserta') }}">
             <input type="hidden" name="jumlah_personil_dibutuhkan" value="{{ old('jumlah_personil_dibutuhkan') }}">
             <div class="form-footer">
-              <span class="form-footer__hint">Tim kesehatan akan ditugaskan setelah permohonan disetujui.</span>
+              <span class="form-footer__hint">Pihak kami akan menghubungi nomor Anda setelah meninjau permohonan.</span>
               <button type="submit" class="form-btn">
                 <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-                Ajukan Tim Kesehatan
+                Ajukan Permohonan Tim Kesehatan
               </button>
             </div>
           </div>
@@ -492,8 +486,29 @@
   });
 
   /* ============================================================
-     FORM — isi lokasi_hidden dari textarea
+     JENIS KEGIATAN — tampilkan input teks jika pilih "Lainnya"
      ============================================================ */
+  (function () {
+    var select = document.getElementById('jenisKegiatan');
+    var input  = document.getElementById('jenisKegiatanLainnya');
+    if (!select || !input) return;
+
+    function toggle() {
+      var isLainnya = select.value === 'Lainnya';
+      input.style.display = isLainnya ? 'block' : 'none';
+      input.required      = isLainnya;
+    }
+
+    select.addEventListener('change', toggle);
+    toggle(); // jalankan saat load (untuk old value)
+
+    // Saat submit: kalau Lainnya, pindahkan nilai input ke select
+    select.closest('form').addEventListener('submit', function () {
+      if (select.value === 'Lainnya' && input.value.trim()) {
+        select.value = input.value.trim();
+      }
+    });
+  })();
   document.querySelector('form')?.addEventListener('submit', function() {
     const ta = this.querySelector('[name="keterangan_tambahan_full"]');
     if (ta && ta.value.trim()) {
