@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'KSR PMI Unit USM — Siap Melayani')
+@section('title', 'KSR PMI Unit USM')
 @section('meta_desc', 'Portal resmi KSR PMI Unit Universitas Semarang — agenda kegiatan, pengajuan tim kesehatan, dan sistem manajemen kepengurusan.')
 
 @section('content')

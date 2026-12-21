@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Berita Acara & Dokumentasi — KSR PMI Unit USM')
+@section('title', 'KSR PMI Unit USM - Berita Acara & Dokumentasi')
 @section('meta_desc', 'Arsip resmi berita acara dan dokumentasi kegiatan KSR PMI Unit Universitas Semarang.')
 
 @push('styles')

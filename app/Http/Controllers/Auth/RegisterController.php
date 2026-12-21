@@ -4,69 +4,58 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use Illuminate\Foundation\Auth\RegistersUsers;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rules\Password;
 
 class RegisterController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | Register Controller
-    |--------------------------------------------------------------------------
-    |
-    | This controller handles the registration of new users as well as their
-    | validation and creation. By default this controller uses a trait to
-    | provide this functionality without requiring any additional code.
-    |
-    */
-
-    use RegistersUsers;
-
-    /**
-     * Where to redirect users after registration.
-     *
-     * @var string
-     */
-    protected $redirectTo = '/home';
-
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
     public function __construct()
     {
         $this->middleware('guest');
     }
 
     /**
-     * Get a validator for an incoming registration request.
-     *
-     * @param  array  $data
-     * @return \Illuminate\Contracts\Validation\Validator
+     * Show the registration form.
      */
-    protected function validator(array $data)
+    public function showRegistrationForm()
     {
-        return Validator::make($data, [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
-        ]);
+        return view('auth.register');
     }
 
     /**
-     * Create a new user instance after a valid registration.
-     *
-     * @param  array  $data
-     * @return \App\Models\User
+     * Handle a registration request.
+     * New accounts are stored with is_active = false and must be approved
+     * by Komandan / Wakil Komandan before they can log in.
      */
-    protected function create(array $data)
+    public function register(Request $request)
     {
-        return User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'password' => Hash::make($data['password']),
+        $data = $request->validate([
+            'name'     => ['required', 'string', 'max:255'],
+            'nim'      => ['required', 'string', 'max:50', 'unique:users,nim'],
+            'role'     => ['required', 'in:sekretaris,bendahara,kegiatan,operasional,logistik,komandan_wakil'],
+            'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
+            'username' => ['required', 'string', 'max:50', 'unique:users,username', 'alpha_dash'],
+            'password' => ['required', 'confirmed', Password::min(8)],
+        ], [
+            'nim.unique'      => 'NIM tersebut sudah terdaftar di sistem.',
+            'email.unique'    => 'Email tersebut sudah digunakan.',
+            'username.unique' => 'Username sudah diambil, coba yang lain.',
+            'username.alpha_dash' => 'Username hanya boleh mengandung huruf, angka, strip, dan garis bawah.',
+            'role.in'         => 'Peran yang dipilih tidak valid.',
         ]);
+
+        User::create([
+            'name'      => $data['name'],
+            'nim'       => $data['nim'],
+            'role'      => $data['role'],
+            'email'     => $data['email'],
+            'username'  => $data['username'],
+            'password'  => Hash::make($data['password']),
+            'is_active' => false,   // awaiting approval by Komandan / Wakil Komandan
+        ]);
+
+        return redirect()->route('login')
+            ->with('status', 'Pendaftaran berhasil. Akun Anda sedang menunggu persetujuan Komandan / Wakil Komandan sebelum dapat masuk ke dasbor.');
     }
 }
